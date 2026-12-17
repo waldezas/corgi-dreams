@@ -1,0 +1,10 @@
+node_modules/
+dist/
+game/
+test-results/
+playwright-report/
+coverage/
+*.local
+*.log
+.vite/
+.DS_Store

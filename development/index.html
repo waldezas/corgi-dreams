@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a699ef">
+  <title>Corgi Dreams · Cotton Candy Sky</title>
+  <link rel="icon" href="./assets/corgi-dreams.ico">
+  <link rel="apple-touch-icon" href="./assets/corgi-dreams.png">
+</head>
+<body>
+  <main>
+    <canvas aria-label="Corgi Dreams flying through Cotton Candy Sky"></canvas>
+    <section id="home" aria-label="Dream Sanctuary">
+      <header>
+        <h1 id="brand">Corgi <span>Dreams</span></h1>
+        <h1 id="sanctuary-title" hidden>Dream Sanctuary</h1>
+        <div id="summary" role="status"></div>
+        <div id="balance" class="glass"></div>
+        <div id="offline" hidden>Playing without saving on this device</div>
+      </header>
+      <button id="options" class="corner glass" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>
+        </svg>
+      </button>
+      <button id="info" class="corner glass" aria-label="Credits">i</button>
+      <button id="menu" class="corner glass" aria-label="Main menu" hidden>←</button>
+      <div id="levels" role="group" aria-label="Choose level"></div>
+      <button class="glass" id="theme" title="Next level"></button>
+      <nav aria-label="Sanctuary">
+        <button id="visit" class="glass">Sanctuary</button>
+        <button id="decorate" class="glass">Decorate</button>
+        <button id="fly" class="glass primary">Fly now <span aria-hidden="true">➜</span></button>
+        <button id="map" class="glass" aria-label="Choose adventure" title="Choose adventure">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+            <path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/>
+          </svg>
+        </button>
+      </nav>
+    </section>
+    <div id="hud" hidden>
+      <div class="counter glass">
+        <img src="./sheep.svg" alt="Sheep rescued"><output id="count">0</output>
+        <span class="points" title="Dream Points">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M22 3A14 14 0 1 0 30 20A12 12 0 0 1 22 3Z" fill="#ffda62" stroke="#df9941" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 5Q24 12 31 12Q24 13 24 20Q23 13 17 12Q23 12 24 5" fill="#a772db"/>
+          </svg>
+          <span id="points" aria-label="Dream Points">0</span>
+        </span>
+        <span id="reward" aria-live="polite"></span>
+      </div>
+      <div class="world">
+        <h1>Cotton Candy Sky</h1>
+        <div class="track" aria-hidden="true">
+          <div class="progress"></div>
+          <div class="markers"><i></i><i></i><i></i><i></i><i></i></div>
+          <svg viewBox="0 0 32 32"><path d="M13.6 4Q16 -1 18.4 4L22 11L29 12Q33 13 30 17L24.5 22L25.5 29Q26 33 21.5 31L16 27L10 31Q6 33 6.5 29L7.5 22L2 17Q-1 13 3 12L10 11Z"/></svg>
+        </div>
+      </div>
+      <button class="glass" id="home-button" aria-label="Finish flight and return home" title="Return home with your flock">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M2 10 10 3Q12 1 14 3L22 10Q24 13 20 13V20Q20 22 18 22H14V15H10V22H6Q4 22 4 20V13Q0 13 2 10"/></svg>
+      </button>
+      <button class="glass" id="pause" aria-label="Pause flight" title="Pause (Esc)">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><rect x="4" y="2" width="6" height="20" rx="3"/><rect x="14" y="2" width="6" height="20" rx="3"/></svg>
+      </button>
+      <button class="glass" id="trick" aria-label="Random trick (M or Xbox A)" title="Random trick · M or Xbox A">✦ Trick</button>
+      <div class="keys">
+        <kbd>M</kbd> Trick <span class="divider"></span>
+        <span class="arrows"><kbd>←</kbd><kbd>→</kbd></span> Steer
+        <span class="divider"></span><kbd>R</kbd> Restart
+        <span class="divider"></span><kbd>Esc</kbd> Pause
+      </div>
+      <div class="touch">
+        <button data-steer="-1" aria-label="Steer left"><svg viewBox="0 0 32 32"><path d="M25 16H7m8-9-9 9 9 9"/></svg></button>
+        <button data-steer="1" aria-label="Steer right"><svg viewBox="0 0 32 32"><path d="M7 16h18m-8-9 9 9-9 9"/></svg></button>
+      </div>
+      <div class="speed"><div id="breeze" hidden></div><div id="boost" hidden>✦ Ring boost</div></div>
+      <pre id="stats" hidden></pre>
+    </div>
+    <dialog id="pause-panel" aria-labelledby="paused">
+      <img src="./sheep.svg" alt="" width="78">
+      <h2 id="paused">Flight paused</h2>
+      <button id="resume" autofocus>Resume</button>
+      <button id="restart">Restart flight</button>
+      <button id="return">Bring flock home</button>
+      <button id="pause-settings">Settings</button>
+    </dialog>
+    <dialog id="shop" aria-labelledby="shop-title">
+      <h2 id="shop-title">Decorate</h2>
+      <p id="wallet" role="status"></p>
+      <div id="items"></div>
+      <form method="dialog"><button class="primary">Done</button></form>
+    </dialog>
+    <dialog id="adventures" aria-labelledby="trips">
+      <h2 id="trips">Choose adventure</h2>
+      <label>Level <select id="region"></select></label>
+      <button id="cotton">
+        <strong>Cotton Candy Sky</strong>
+        <span>Fly a long, looping course. Come home anytime to change levels.</span>
+        <span id="record"></span><small id="quest"></small>
+      </button>
+      <form method="dialog"><button>Back</button></form>
+    </dialog>
+    <dialog id="credits" aria-labelledby="authors">
+      <h2 id="authors">Corgi Dreams</h2>
+      <img src="./sheep.svg" width="72" alt="">
+      <p>A game about a little dog and a good night’s sleep.</p>
+      <p>Made with Three.js, TypeScript and Vite. Original procedural art, rescue chimes and music.</p>
+      <p>Music · Cotton Candy Skies, Tidal Lullaby, Snow Pillow and On Synthwave by Janevo</p>
+      <p>Nunito by the Nunito Project Authors<br><a href="./assets/Nunito-LICENSE.txt" target="_blank" rel="noopener">SIL Open Font License</a></p>
+      <form method="dialog"><button>Back</button></form>
+    </dialog>
+    <dialog id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <label>Flying speed<input type="range" id="speed"><span id="speed-value"></span></label>
+      <label>Steering<input type="range" id="sensitivity"><span id="sensitivity-value"></span></label>
+      <label>Master volume<input type="range" id="master"><span id="master-value"></span></label>
+      <label>Music volume<input type="range" id="music"><span id="music-value"></span></label>
+      <label>Ambience<input type="range" id="ambience"><span id="ambience-value"></span></label>
+      <label>Effects volume<input type="range" id="effects"><span id="effects-value"></span></label>
+      <button id="sound" aria-pressed="true">Rescue sounds on</button>
+      <label>Steer keys<select id="keys">
+        <option value="ad">A / D + ← →</option><option value="jl">J / L + ← →</option><option value="zx">Z / X + ← →</option>
+      </select></label>
+      <label>Graphics<select id="quality">
+        <option value="auto">Auto</option><option value="low">Low</option><option value="high">High</option>
+      </select></label>
+      <label>Reduced motion<input type="checkbox" id="reduced"></label>
+      <p id="settings-status" role="status"></p>
+      <form method="dialog"><button type="button" id="fullscreen">Fullscreen</button><button class="primary">Done</button></form>
+    </dialog>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

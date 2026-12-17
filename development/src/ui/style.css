@@ -1,0 +1,139 @@
+@import '@fontsource-variable/nunito';
+
+:root {
+  font: 850 clamp(14px, 1.18vw, 19px) 'Nunito Variable', sans-serif;
+  color: #564078;
+  --pad: clamp(18px, 2.45vw, 46px);
+  --light: #fffaf4;
+}
+* { box-sizing: border-box }
+body { margin: 0; overflow: hidden; background: #d3b6fd; user-select: none }
+canvas { display: block; width: 100vw; height: 100dvh }
+#hud { position: fixed; inset: var(--pad); pointer-events: none }
+button {
+  font: inherit; color: inherit; cursor: pointer; pointer-events: auto; border: 0;
+  transition: transform .18s cubic-bezier(.22, 1.8, .57, 1), background .18s;
+}
+button:hover { transform: translateY(-2px) scale(1.055); background: white }
+button:active { transform: scale(.9) }
+button:focus-visible { outline: 4px solid #7356bd; outline-offset: 4px }
+.glass {
+  height: 3.35rem; background: #fff9f3f2; border-radius: 2rem;
+  display: flex; justify-content: center; align-items: center;
+  border: .16rem solid #fff; box-shadow: 0 .23rem #c7b9ef, 0 .4rem .8rem #59459842;
+}
+.counter { position: absolute; min-width: 6.55rem; padding: 0 1.16rem 0 .44rem; gap: .55rem }
+.counter img { width: 2.85rem; transform: rotate(-9deg) }
+output, .points { font-size: 1.55rem; font-weight: 1000 }
+.points { display: flex; align-items: center; gap: .22em; padding-left: .4em; border-left: 2px solid #decff0 }
+.points svg { width: 1.32em; height: 1.32em }
+#reward {
+  position: absolute; top: 115%; left: 0; width: max-content; opacity: 0;
+  background: #fff4c9; border-radius: 2em; padding: .32em .85em;
+  color: #70468b; box-shadow: 0 .2em .45em #69519933;
+}
+#sound { margin-top: 1.4em; font-size: .88em; background: transparent; box-shadow: none }
+#pause { position: absolute; top: 0; right: 0; width: 3.35rem }
+.world { width: max-content; margin: -.28rem auto; text-align: center }
+h1 {
+  margin: 0; font-size: 1.48rem; font-weight: 1000; letter-spacing: .01em;
+  color: white; text-shadow: 0 .12em .03em #7656ac99, 0 .1em .45em #7c54b399;
+}
+.track {
+  position: relative; margin: .72rem auto; width: 94%; height: .27rem; border-radius: 1rem;
+  background: #fff9; box-shadow: 0 .1rem .2rem #7353ad73;
+}
+.markers { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between }
+.markers i { width: .5rem; height: .5rem; background: white; border-radius: 50% }
+.track svg {
+  position: absolute; fill: #ffda57; stroke: white; stroke-width: 2.5;
+  top: 50%; left: var(--at,0%); transform: translate(-50%,-50%); overflow: visible;
+  width: 1.3rem; filter: drop-shadow(0 2px 2px #94658990);
+}
+.progress { background: #ffdf71; width: var(--at,0%); height: 100% }
+.keys, .speed, #stats {
+  color: #fff; background: #61498899; border: 1px solid #fff7;
+  box-shadow: 0 .3em 1em #7e54ad22; backdrop-filter: blur(9px);
+  border-radius: 2em; position: absolute;
+}
+.keys, .speed { left: 50%; transform: translateX(-50%); width: max-content }
+.keys { bottom: 0; display: flex; align-items: center; gap: .6em; padding: .68em 1.22em; font-size: .92em }
+.arrows { display: flex; gap: .19em }
+kbd {
+  border-radius: .39em; background: #fffaf9; color: #634e84; display: inline-grid; place-items: center;
+  font: 1000 .96em 'Nunito Variable', sans-serif; min-width: 1.75em; height: 1.65em;
+  padding-inline: .33em; box-shadow: 0 .13em #d9c9ed;
+}
+.arrows kbd { font: bold 1.05em Arial, sans-serif; min-width: 1.55em; height: 1.51em }
+.divider { width: 1px; height: 1.12em; margin: 0 .38em; background: #fff6 }
+.speed { top: 4.7em; padding: .32em .9em; font-size: .9em; display: flex; gap: .75em }
+.speed:not(:has(div:not([hidden]))) { display: none }
+#boost { color: #fff3a7 }
+#stats { top: 6.4rem; padding: .85em; font-size: .85em; border-radius: 1em; background: #3a285ad9 }
+dialog {
+  width: min(22rem, 90vw); padding: 1.8rem 2rem 2.4rem; text-align: center;
+  background: linear-gradient(white, #fff2f8); color: inherit;
+  border: .32rem solid white; box-shadow: 0 .45rem #e3cce9, 0 2rem 6rem #48337952;
+  border-radius: 2.6rem;
+}
+dialog::backdrop { background: #47306e4d; backdrop-filter: blur(6px) }
+h2 { font-size: 2rem; margin: .1em 0 .72em; font-weight: 1000 }
+dialog button { display: block; width: 100%; padding: .78em; border-radius: 2em; background: #eee5fc; box-shadow: 0 .25em #ddcbf6 }
+#resume { background: #8755d5; color: white; box-shadow: 0 .25em #673cad; margin-bottom: 1.2em }
+#resume:hover { background: #9865e7 }
+@media (max-width: 580px) {
+  :root { font-size: 11px; --pad: 12px }
+  .keys { font-size: 2.6vw }
+  h1 { font-size: 1.18rem }
+  .counter { min-width: 5rem; gap: .15rem; padding-right: .7rem }
+  .counter img { width: 2rem }
+  output, .points { font-size: 1.15rem }
+  .world { padding-top: 4.25rem }
+  .speed { top: 9em }
+}
+canvas, [data-steer] { touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none }
+#hud {
+  top: max(var(--pad), env(safe-area-inset-top));
+  left: max(var(--pad), env(safe-area-inset-left));
+  right: max(var(--pad), env(safe-area-inset-right));
+  bottom: max(var(--pad), env(safe-area-inset-bottom));
+}
+.touch { display: none }
+.touch button {
+  display: grid; place-items: center; border-radius: 50%; width: clamp(60px, 16vw, 82px);
+  aspect-ratio: 1; background: #fffaf3ee; border: 3px solid white;
+  box-shadow: 0 4px #c7b9ef, 0 6px 14px #654c9940;
+}
+.touch button.held { background: #fff1aa; transform: scale(.9) }
+.touch svg { width: 68%; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+@media (any-pointer: coarse), (max-width: 580px) {
+  .keys { display: none }
+  .touch { display: flex; position: absolute; bottom: 8px; width: 100%; justify-content: space-between }
+  #pause { width: 46px; height: 46px }
+  dialog button { min-height: 44px }
+  .world { font-size: 13px }
+  .counter { min-height: 43px; padding-inline: .5em .9em; gap: .45em }
+  .track { margin-top: 6px }
+  #reward { font-size: 11px }
+}
+@media (max-width: 580px) and (orientation: portrait) {
+  .world { padding-top: 52px }
+  h1 { font-size: 17px }
+  .speed { top: 94px; font-size: 13px }
+  #reward { top: 131px }
+}
+@media (max-height: 500px) {
+  :root { --pad: 12px; font-size: 12px }
+  .touch button { width: 57px }
+  .world { padding-top: 0 }
+  dialog { padding: .7rem 1.5rem; max-height: 95dvh }
+  dialog img { width: 38px }
+  dialog h2 { font-size: 1.5rem; margin-bottom: .35em }
+  #sound, #resume { margin: .35em 0 }
+  .speed { top: 4.75em }
+}
+#trick { position:absolute; bottom:0; right:0; min-height:46px; padding:0 1.1em; background:#fff1ac; font-size: max(14px,1em) }
+@media (any-pointer:coarse),(max-width:580px) {
+  #trick { right:50%; transform:translateX(50%); bottom:14px }
+}
+@media (max-width:720px) { .keys { display:none } }

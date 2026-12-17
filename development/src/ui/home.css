@@ -1,0 +1,119 @@
+[hidden] { display: none !important }
+#home { position: fixed; inset: 0; pointer-events: none; text-align: center; font-size: clamp(14px, min(4vw, 2.4vh), 23px) }
+#home header { margin-top: max(4dvh, env(safe-area-inset-top)) }
+#home h1 {
+  font-size: clamp(30px, min(8vw, 7.6dvh), 92px); font-weight: 1000;
+  letter-spacing: -.032em; line-height: 1.15; paint-order: stroke fill; -webkit-text-stroke: .12em #8056bd;
+  text-shadow: 0 .11em #784999, 0 .18em .28em #54397177;
+}
+#summary:not(:empty), #offline { margin-top: .6em; color: #492e73 }
+#balance { width: fit-content; margin: 1em auto; height: auto; padding: .5em 1.15em; white-space: pre-wrap; max-width: 94% }
+#home nav {
+  position: absolute; bottom: max(7dvh, env(safe-area-inset-bottom)); width: 100%;
+  display: flex; gap: 1em; justify-content: center; align-items: center;
+}
+#home nav button { height: auto; min-height: 46px; padding: .72em 1.45em; border-radius: 3em; font-weight: 1000 }
+#home nav .primary { font-size: 1.25em; gap: .6em }
+.primary {
+  background: linear-gradient(#a37afa, #8251d7); color: white; box-shadow: 0 .26em #6239a7, 0 .5em 1em #56407859;
+}
+.primary:hover { background: #9564ec }
+#home-button { position: absolute; top: 0; right: max(4.2rem, 56px); width: 3.35rem }
+#items button, #return, #shop .primary { margin-top: 1em }
+button:disabled { opacity: .63; cursor: default; transform: none }
+@media (any-pointer: coarse), (max-width: 580px) {
+  #home-button { width: 46px; height: 46px }
+  #home nav { gap: .65em }
+  #home nav button { padding: .7em 1.1em }
+}
+@media (max-height: 500px) {
+  #home header { margin-top: 2dvh }
+  #home nav { bottom: 4dvh }
+  #home nav button { padding: .4em 1.15em }
+  #balance { margin-top: .5em; padding: .25em .8em }
+  #summary:not(:empty) { margin-top: .24em }
+  dialog button { padding-block: .5em }
+}
+#home #brand { font-size: clamp(32px, min(9dvh, 9.5vw), 112px); letter-spacing: -.05em }
+#brand span { color: #ffe478 }
+#brand::before, #brand::after {
+  content: "✦"; color: #fff3a6; font-size: .5em; vertical-align: middle;
+  -webkit-text-stroke: 0; margin: .55em; text-shadow: 0 .11em white, 0 0 .42em #ffbf5b;
+}
+.corner {
+  position: absolute; width: clamp(46px, 7dvh, 68px); height: clamp(46px, 7dvh, 68px); border-radius: 50%;
+  top: max(var(--pad), env(safe-area-inset-top));
+}
+#info, #menu { left: max(var(--pad), env(safe-area-inset-left)) }
+#info { font: bold 24px Georgia }
+#options { right: max(var(--pad), env(safe-area-inset-right)) }
+#home nav #map { padding: .67em; min-width: 46px; aspect-ratio: 1 }
+dialog { font-size: max(14px, 1rem); max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain }
+dialog[open] { animation: rise .24s ease-out }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) scale(.97) } }
+#pause-settings { margin-top: 1em }
+#settings { width: min(28em, 95vw); padding-inline: 1.6em }
+#settings label { display: flex; align-items: center; gap: .55em; min-height: 3.2em; text-align: left }
+#settings label span { min-width: 3em; text-align: right }
+#settings input, select { margin-left: auto; accent-color: #8956d4; cursor: pointer }
+#settings input[type=range] { width: 40%; height: 2.8em; min-width: 4em }
+#settings input[type=checkbox] { width: 1.65em; height: 1.65em }
+select { padding: .45em; background: white; border: 2px solid #d6bef1; font: inherit; color: inherit; border-radius: .8em }
+#settings form { display: flex; gap: .8em; margin: 1em 0 .5em }
+#cotton { background: linear-gradient(154deg,#e1daff,#ffe5eb,#ffefce); padding: 1.6em 1em; margin-bottom: 1.4em }
+#cotton strong { font-size: 1.32em; font-weight: 1000 }
+#cotton span { display: block; margin-top: .8em }
+#record { background: #fffa; border-radius: 2em; padding: .35em }
+.cloud-pop {
+  position: fixed; pointer-events: none; width: 11px; height: 11px; border-radius: 50%; background: #fff;
+  box-shadow: -6px 2px 0 -1px #fff, 6px 2px 0 -1px #fff;
+}
+.reduced *, .reduced *::after, .reduced *::before { transition: none; animation: none }
+.reduced button:is(:hover, :active) { transform: none }
+@media (max-width: 580px) {
+  #home header { margin-top: max(14dvh, 68px) }
+  #home #brand { font-size: 10vw }
+  #balance { white-space: normal; font-size: .93em }
+  #home nav { gap: .55em }
+  #home nav button { padding: .7em .86em }
+  #home nav .primary { font-size: 1.12em }
+  #settings { padding: 1em }
+}
+@media (max-height: 550px) {
+  #pause-panel { width: min(36em, 95vw); padding: .85em 1.4em 1.25em }
+  #pause-panel button { display: inline-block; vertical-align: middle; width: 47%; margin: .35em .1em }
+  #pause-panel img { display: none }
+  #home header { margin-top: 2dvh }
+  #home nav #map { padding: .4em }
+}
+@media (max-height: 550px) and (max-width: 580px) {
+  #home #brand { font-size: 7dvh }
+  #home h1 { font-size: 6dvh }
+  #brand::before, #brand::after { display: none }
+}
+#theme {position:absolute; left:50%; transform:translateX(-50%); bottom:1.2dvh; height:auto; min-height:30px; padding:.28em 1em; font-size:14px}
+#home nav {bottom:max(9dvh,58px)}
+#region {max-width:100%;margin:0 auto 1em}
+@media(max-height:550px){#theme{left:10px;transform:none;bottom:12px;font-size:12px} #home nav {bottom:4dvh} }
+@media(max-height:550px) and (max-width:760px){#theme{display:none}}
+#quest { display:block; line-height:1.55; margin: .55em auto; max-width:22em }
+#settings #sound {display:block;width:100%;margin:.6em 0;min-height:44px;background:#eee5ff;border-radius:1em}
+#levels {
+  position:absolute; inset:auto 0 max(1.4dvh,env(safe-area-inset-bottom));
+  display:flex; justify-content:center; gap:clamp(4px,1vw,12px);
+}
+#levels button {
+  max-width:24vw; min-height:42px; padding:.35em 1.15em; line-height:1.12;
+  border-radius:2em; background:#fffaf6ed; border:2px solid white;
+  font-size:clamp(11px,1.05vw,17px); box-shadow:0 3px 0 #8767ab75;
+}
+#levels button[aria-pressed=true] {
+  background:#6745a3; color:white; box-shadow:0 3px 0 #4c337b;
+}
+#levels button[aria-pressed=false]:hover {background:#fff4bb}
+@media(min-height:551px){
+  #theme {display:none}
+  #home nav {bottom:calc(max(1.4dvh,env(safe-area-inset-bottom)) + 58px)}
+}
+@media(max-height:550px){#levels{display:none}}
+@media(max-width:500px){#levels button{padding:.3em .65em;flex:1}}
