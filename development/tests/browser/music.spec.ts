@@ -1,7 +1,7 @@
 import { test, expect } from './check'
 import { preview } from '../../playwright.config'
 
-test('neon music applies its 85 percent mix when selected at home and in flight',async({page})=>{
+test('neon music uses the full music setting at home and in flight',async({page})=>{
   await page.addInitScript(()=>{
     const envelopes=new WeakSet<AudioNode>()
     let output:GainNode|undefined
@@ -19,14 +19,14 @@ test('neon music applies its 85 percent mix when selected at home and in flight'
   const mix=()=>page.evaluate(()=>(window as unknown as {readMusicMix:()=>number}).readMusicMix())
   await page.goto(preview)
   await page.locator('#levels button').first().click()
-  await expect.poll(mix).toBeCloseTo(.82*.78,2)
+  await expect.poll(mix).toBeCloseTo(.78,2)
   await page.locator('#levels button').nth(3).click()
-  await expect.poll(mix).toBeCloseTo(.82*.78*.85,2)
+  await expect.poll(mix).toBeCloseTo(.78,2)
   await page.click('#fly')
-  await expect.poll(mix).toBeCloseTo(.82*.85,2)
+  await expect.poll(mix).toBeCloseTo(1,2)
   await page.click('#home-button')
   await page.locator('#levels button').first().click()
-  await expect.poll(mix).toBeCloseTo(.82*.78,2)
+  await expect.poll(mix).toBeCloseTo(.78,2)
 })
 
 test('one continuous song plays across its seam, fades, mutes and persists independently', async ({ page }) => {
@@ -72,9 +72,9 @@ test('one continuous song plays across its seam, fades, mutes and persists indep
   const playing = await read()
   expect(playing.duration).toBeCloseTo(48, 1)
   expect(playing.rms).toBeGreaterThan(0.005)
-  expect(playing.gain).toBeCloseTo(0.82, 2)
+  expect(playing.gain).toBeCloseTo(1, 2)
   await page.locator('#pause').click()
-  await expect.poll(async () => (await read()).gain).toBeLessThan(0.10)
+  await expect.poll(async () => (await read()).gain).toBeCloseTo(0.1, 2)
   await page.locator('#pause-settings').click()
   await page.locator('#music').press('Home')
   await page.locator('#settings .primary').click()

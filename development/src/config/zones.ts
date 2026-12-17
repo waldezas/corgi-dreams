@@ -6,7 +6,7 @@ export const zones = [
   ['Neon Night Ride', 0x251245, 0x68f7ff, 7, 'on-synthwave-loop'],
 ] as const
 export const tracks=zones.map(zone=>zone[4])
-export const trackVolume:Record<string,number>={'on-synthwave-loop':0.85}
+export const trackVolume:Record<string,number>={}
 export const rainbow={min:3,max:5,seconds:6}
 
 const props=[

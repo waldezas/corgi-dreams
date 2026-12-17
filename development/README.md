@@ -72,4 +72,4 @@ The workflow builds from the tracked source; `game/` is excluded from Git. Run t
 
 The root contains the two Windows BAT launchers and AGENTS.md. The game folder contains only generated runtime assets. Keep development when you want to edit or rebuild the game. Documentation links remain relative within development. Existing local save keys are preserved.
 
-Neon Night Ride is balanced to the other tracks before its 85% gain is applied. Changing levels refreshes that gain immediately.
+Neon Night Ride uses the full music setting. Changing levels refreshes the music immediately. Flying speed can be adjusted up to 200%.

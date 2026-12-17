@@ -52,7 +52,8 @@ dialog { font-size: max(14px, 1rem); max-height: 92dvh; overflow-y: auto; oversc
 dialog[open] { animation: rise .24s ease-out }
 @keyframes rise { from { opacity: 0; transform: translateY(8px) scale(.97) } }
 #pause-settings { margin-top: 1em }
-#settings { width: min(28em, 95vw); padding-inline: 1.6em }
+#settings { width: min(28em, 95vw); padding: 0; overflow: hidden }
+#settings .settings-content { box-sizing: border-box; max-height: calc(92dvh - .64rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.8rem 1.6em 2.4rem; scrollbar-width: thin; scrollbar-color: #8956d4 transparent }
 #settings label { display: flex; align-items: center; gap: .55em; min-height: 3.2em; text-align: left }
 #settings label span { min-width: 3em; text-align: right }
 #settings input, select { margin-left: auto; accent-color: #8956d4; cursor: pointer }
@@ -77,7 +78,7 @@ select { padding: .45em; background: white; border: 2px solid #d6bef1; font: inh
   #home nav { gap: .55em }
   #home nav button { padding: .7em .86em }
   #home nav .primary { font-size: 1.12em }
-  #settings { padding: 1em }
+  #settings .settings-content { padding: 1em }
 }
 @media (max-height: 550px) {
   #pause-panel { width: min(36em, 95vw); padding: .85em 1.4em 1.25em }

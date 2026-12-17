@@ -20,7 +20,7 @@ The 60 Hz simulation is independent of Three.js. It interpolates for display and
 | Camera | Center 68.0% down the screen. Height 14.4% at 1280×720 and 1920×1080, 13.9% at 1024×768 |
 | Resource check | 72 samples across two accelerated cycles. Eight geometries, one texture and five shader programs throughout. Maximum sampled draw count 128 |
 | Production performance | Chrome 120 FPS (8.33 ms) and Edge 120 FPS (8.33 ms) during a three-second 1280×720 sample after restart |
-| Browser environment | Headless Chrome 159.0.8154.59 and Edge 159.0.4402.55 on Windows, NVIDIA GeForce RTX 4070 Ti SUPER via ANGLE Direct3D 11 |
+| Browser environment | Headless Chrome 159.0.8154.59 and Edge 159.0.4402.55 on Windows |
 
 No browser errors or failed resources were detected. The first camera pass measured 19.4% character height. Moving the camera back restored the intended scale. Early wind geometry counts rose as new zones appeared, so all zones now share a transformed ribbon mesh geometry. The test measures GPU object counts and does not establish a general memory or frame rate guarantee.
 

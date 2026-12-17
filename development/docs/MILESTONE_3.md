@@ -13,7 +13,7 @@
 
 Type checking, production build, 18 unit tests and nine Playwright checks passed. The keyboard replay rescued all 14 sheep using horizontal input alone. Tests cover a high-speed graze, a clean miss, boost expiry, course wrap, close contact, pause and restart. GPU resource samples stabilized after all effects appeared at 15 geometries, one texture and nine programs. Peak sampled draw calls were 150.
 
-Chrome and Edge production previews averaged about 60 FPS over the opening three seconds at 1280×720 on a GeForce RTX 4070 Ti SUPER. Chrome mobile emulation checked 390×844 and 844×390 layouts, touch steering and cancellation, orientation changes, pause, restart, a rescue and ring activation. No physical phone, Safari or cellular network was tested. Use the [phone preview instructions](../README.md#play-on-a-phone) for a local hardware check.
+Chrome and Edge production previews averaged about 60 FPS over the opening three seconds at 1280×720 on a desktop test system. Chrome mobile emulation checked 390×844 and 844×390 layouts, touch steering and cancellation, orientation changes, pause, restart, a rescue and ring activation. No physical phone, Safari or cellular network was tested. Use the [phone preview instructions](../README.md#play-on-a-phone) for a local hardware check.
 
 ## Review
 

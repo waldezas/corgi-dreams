@@ -42,7 +42,7 @@ Check the first current for about 2× cruise after a ring. Confirm the face, ton
 - The production music test starts the decoded song 250 ms before its end and samples the audio signal after the wrap. It checks pause attenuation, mute persistence, a single music source across restart and two independent rescue notes. Listen separately to assess the mix.
 - On Windows, run `Play Corgi Dreams.bat` from Explorer. The optional `--no-browser` flag tests server startup or reuse without creating a tab.
 
-The update passed type checking, production build, 25 unit cases and 14 browser checks. Chrome and Edge both averaged 60 FPS over the three-second production flight sample on the RTX 4070 Ti SUPER. Two laps held steady at 30 geometries, one texture and 13 programs, with up to 186 sampled calls. The launcher reused the running server and a separate cold-start check served the game on port 5174 with the usual port treated as occupied.
+The update passed type checking, production build, 25 unit cases and 14 browser checks. Chrome and Edge both averaged 60 FPS over the three-second production flight sample on a desktop test system. Two laps held steady at 30 geometries, one texture and 13 programs, with up to 186 sampled calls. The launcher reused the running server and a separate cold-start check served the game on port 5174 with the usual port treated as occupied.
 
 ## Continuous course
 
@@ -56,7 +56,7 @@ Check the pan handle through the toss during reversals and confirm normal paw po
 
 ## Previous release candidate
 
-Chrome 159 and Edge 159 on the RTX 4070 Ti SUPER averaged approximately 60 FPS in the three-second production test. The additional winter check sampled 1.6 seconds each at 1024 and 1280 render widths with a 1280×720 viewport, both near 60 FPS. Draw calls in the initial camera check fell from 181 to 135. The two-loop sample peaked at 167 calls and stayed at 37 geometries, one texture and 17 shader programs at comparison checkpoints. These numbers characterize this desktop only.
+Chrome 159 and Edge 159 on a desktop test system averaged approximately 60 FPS in the three-second production test. The additional winter check sampled 1.6 seconds each at 1024 and 1280 render widths with a 1280×720 viewport, both near 60 FPS. Draw calls in the initial camera check fell from 181 to 135. The two-loop sample peaked at 167 calls and stayed at 37 geometries, one texture and 17 shader programs at comparison checkpoints. These numbers characterize this desktop only.
 
 The release check includes a production subpath, focus navigation, named home controls, dialogs, keyboard, reduced motion settings, touch emulation and a standard gamepad stub. Physical devices and screen readers still require manual review. Distribute the contents of dist via HTTP with index.html at the site root or under a subpath.
 
@@ -70,11 +70,13 @@ Verified on 2026-12-17 with type checking, production build, 31 unit tests and 1
 
 Verified on 2026-12-18 with type checking, 33 unit tests and the production build. All 16 Chrome cases in the full run passed. Edge failed to launch in that run, then passed its production check on retry. The follow-up seven-case run passed in full, including a new neon bloom check at low and high quality, portrait resizing, main menu branding and the rescue sound toggle in Settings.
 
-The neon bloom samples averaged approximately 120 FPS on the RTX 4070 Ti SUPER at a 1280×720 viewport. This is a desktop measurement. Physical phones still need review. Inspect docs/screenshots/neon-glow.png for the Gaussian trail, blurred neon edges, moon and distant cloud banks.
+The neon bloom samples averaged approximately 120 FPS on a desktop test system at a 1280×720 viewport. This is a desktop measurement. Physical phones still need review. Inspect docs/screenshots/neon-glow.png for the Gaussian trail, blurred neon edges, moon and distant cloud banks.
 
 
-Run verification from development. Builds are written to ../game. The runtime launcher must work with Node built-ins, reuse its own server, reject paths outside game and load every local asset. Test shortcut creation into a temporary project-local destination, verify its target, working directory and ICO, then delete the test shortcut. Verify the 85% synthwave music gain both on the menu and during flight.
+Run verification from development. Builds are written to ../game. The runtime launcher must work with Node built-ins, reuse its own server, reject paths outside game and load every local asset. Test shortcut creation into a temporary project-local destination, verify its target, working directory and ICO, then delete the test shortcut. Verify the full synthwave music gain both on the menu and during flight, the 200% speed setting, and settings scrolling inside its rounded border.
 
 Packaging verification on 2026-12-18 passed 33 unit tests, 19 Chrome/Edge browser tests, type checking and the production build. The built launcher loaded all local assets and reused its own server. A test shortcut inside the project had the correct BAT target, working directory and icon. The PNG and highest-resolution ICO entry are both 256×256. No Desktop shortcut was created during verification.
+
+Settings update verification passed type checking, 34 unit tests, the production build and all 19 Chrome/Edge browser cases. A follow-up settings screenshot confirmed the rounded panel contains its scrolling content. Music defaults to 100%, Neon uses full track gain, and the flying-speed slider reaches 200%. Saved music choices are preserved. Edge required execution outside the sandbox to launch.
 
 Installed development dependencies and test outputs are removed from the delivered tree. Run npm ci in development before rebuilding or testing. Playing needs only Node.js and the two root BAT files with game/.

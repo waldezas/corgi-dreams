@@ -114,6 +114,7 @@
       <form method="dialog"><button>Back</button></form>
     </dialog>
     <dialog id="settings" aria-labelledby="settings-title">
+      <div class="settings-content">
       <h2 id="settings-title">Settings</h2>
       <label>Flying speed<input type="range" id="speed"><span id="speed-value"></span></label>
       <label>Steering<input type="range" id="sensitivity"><span id="sensitivity-value"></span></label>
@@ -131,6 +132,7 @@
       <label>Reduced motion<input type="checkbox" id="reduced"></label>
       <p id="settings-status" role="status"></p>
       <form method="dialog"><button type="button" id="fullscreen">Fullscreen</button><button class="primary">Done</button></form>
+      </div>
     </dialog>
   </main>
   <script type="module" src="/src/main.ts"></script>

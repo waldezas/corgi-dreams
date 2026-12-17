@@ -8,3 +8,8 @@ it('rejects invalid input profiles and honors a saved motion preference', () => 
   expect(values).toEqual({ ...defaults, reduced: true })
   expect(restore('{"reduced":false}', true).reduced).toBe(false)
 })
+
+it('defaults music to full volume and restores speeds up to 200 percent', () => {
+  expect(restore(null, false).music).toBe(100)
+  expect(restore('{"speed":200,"music":40}', false)).toMatchObject({ speed: 200, music: 40 })
+})

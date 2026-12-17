@@ -20,6 +20,17 @@ test('menu, credits, keyboard preferences, accessible dialogs and adventure entr
   await page.keyboard.press('Escape')
   await button('Settings').click()
   await expect(page.locator('#settings #sound')).toBeVisible()
+  await expect(page.locator('#music')).toHaveValue('100')
+  await page.locator('#speed').press('End')
+  await expect(page.locator('#speed-value')).toHaveText('200%')
+  await expect(page.locator('#speed')).toHaveValue('200')
+  await page.screenshot({ path: info.outputPath('settings.png') })
+  const scrolling = await page.locator('#settings .settings-content').evaluate(el => {
+    el.scrollTop = el.scrollHeight
+    return { top: el.scrollTop, height: el.clientHeight, total: el.scrollHeight }
+  })
+  expect(scrolling.total).toBeGreaterThan(scrolling.height)
+  expect(scrolling.top).toBeGreaterThan(0)
   await page.locator('#keys').selectOption('jl')
   await page.locator('#quality').selectOption('low')
   await page.locator('#sensitivity').press('Home')

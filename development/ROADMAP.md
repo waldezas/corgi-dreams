@@ -15,7 +15,7 @@ Each milestone depends on technical verification of its predecessor. The flight 
 | 9. Progression and content | Verified | Unlocks, rare sheep, objectives and sanctuary choices persist across reloads locally and tolerate invalid saves. |
 | 10. Release | Static candidate verified in Chrome and Edge | Profile multiple quality levels, check supported browsers and accessibility, then verify the static release under a subpath. |
 
-Milestone 3 simplifies input to left and right on keyboard and touch. The course controls elevation. Milestone 4 adds one-time delivery, local saves, sleep and three decorations. Type checking, 22 unit tests, the production build and 10 browser checks passed. Chrome and Edge measured about 60 FPS on an RTX 4070 Ti SUPER.
+Milestone 3 simplifies input to left and right on keyboard and touch. The course controls elevation. Milestone 4 adds one-time delivery, local saves, sleep and three decorations. Type checking, 22 unit tests, the production build and 10 browser checks passed. Chrome and Edge measured about 60 FPS on a desktop test system.
 
 The main menu selects Cotton Candy Sky, Sea of Pines, Winter Wonderland or Neon Night Ride. Each flight repeats its own course. The chosen level, sanctuary rewards, settings and optional rare sheep objective persist locally. See [checks](docs/TESTING.md).
 
