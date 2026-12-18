@@ -59,6 +59,12 @@ h1 {
 .keys, .speed { left: 50%; transform: translateX(-50%); width: max-content }
 .keys { bottom: 0; display: flex; align-items: center; gap: .6em; padding: .68em 1.22em; font-size: .92em }
 .arrows { display: flex; gap: .19em }
+.keyboard-extra { display: inline-flex; align-items: center; gap: .6em }
+.xbox-controls #trick-badge, .xbox-controls #trick-key {
+  display: inline-grid; place-items: center; width: 1.65em; height: 1.65em; padding: 0;
+  border-radius: 50%; background: #16783b; color: white; font-weight: 1000; box-shadow: none;
+}
+.xbox-controls .touch { display: none }
 kbd {
   border-radius: .39em; background: #fffaf9; color: #634e84; display: inline-grid; place-items: center;
   font: 1000 .96em 'Nunito Variable', sans-serif; min-width: 1.75em; height: 1.65em;
@@ -108,6 +114,9 @@ canvas, [data-steer] { touch-action: none; -webkit-tap-highlight-color: transpar
 .touch svg { width: 68%; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
 @media (any-pointer: coarse), (max-width: 580px) {
   .keys { display: none }
+  .xbox-controls .keys { display: flex; bottom: 8px; font-size: 13px; gap: .4em; padding: .6em .8em; max-width: 100% }
+  .xbox-controls .keyboard-extra { display: none }
+  .xbox-controls #trick { bottom: 64px }
   .touch { display: flex; position: absolute; bottom: 8px; width: 100%; justify-content: space-between }
   #pause { width: 46px; height: 46px }
   dialog button { min-height: 44px }

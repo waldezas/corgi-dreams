@@ -3,7 +3,8 @@ import {
   OctahedronGeometry, SphereGeometry, TorusGeometry,
 } from 'three'
 import { ahead, ramps, rings, routes } from '../config/course'
-import { surfing as cfg } from '../config/game'
+import { neonPlatforms, surfing as cfg } from '../config/game'
+import { platformColors } from './platform-colors'
 import { elevation } from '../flight/physics'
 import type { Session } from '../core/session'
 
@@ -49,13 +50,15 @@ export function makeSurf() {
   banks.frustumCulled = false
   root.add(banks)
   // Flat panels and luminous rails share the same route as the cloud ramps.
-  const segments: {at:number; x:number; span:number; y:number; angle:number}[]=[]
-  for(const [from,to,x] of ramps){
+  const platformLanes = platformColors(ramps.length)
+  const laneCount = neonPlatforms.lanes
+  const segments: {at:number; x:number; span:number; y:number; angle:number; colors:number[]}[]=[]
+  for(const [platform,[from,to,x]] of ramps.entries()){
     for(let d=from;d<to;d+=2){
       const span=Math.min(2,to-d)
       const y1=elevation(d,x,3)-cfg.rampClearance
       const y2=elevation(d+span,x,3)-cfg.rampClearance
-      segments.push({at:d+span/2,x,span,y:(y1+y2)/2,angle:Math.atan2(y2-y1,span)})
+      segments.push({at:d+span/2,x,span,y:(y1+y2)/2,angle:Math.atan2(y2-y1,span),colors:platformLanes[platform]})
     }
   }
   const tile=new BoxGeometry(1,1,1)
@@ -63,9 +66,8 @@ export function makeSurf() {
   const rails=new InstancedMesh(tile,new MeshBasicMaterial({color:0x35eaff}),segments.length*2)
   rails.material.color.multiplyScalar(3)
   const halos=new InstancedMesh(tile,new MeshBasicMaterial({color:0x25aaff,transparent:true,opacity:.18,depthWrite:false,blending:AdditiveBlending}),segments.length*2)
-  const bands=new InstancedMesh(tile,new MeshBasicMaterial(),segments.length*5)
-  const bandColors=[0xff285e,0xff8844,0x21dfff,0xce55ff,0x5755ff]
-  for(let i=0;i<segments.length*5;i++)bands.setColorAt(i,new Color(bandColors[i%5]))
+  const bands=new InstancedMesh(tile,new MeshBasicMaterial(),segments.length*laneCount)
+  for(let i=0;i<segments.length*laneCount;i++)bands.setColorAt(i,new Color())
   panels.frustumCulled=rails.frustumCulled=halos.frustumCulled=false
   bands.frustumCulled=false
   root.add(panels,bands,halos,rails)
@@ -99,14 +101,15 @@ export function makeSurf() {
         part.scale.set(cfg.rampWidth*2,.24,segment.span)
         part.updateMatrix()
         panels.setMatrixAt(n,part.matrix)
-        for(let b=0;b<5;b++){
-          part.position.x=segment.x+(b-2)*cfg.rampWidth*.37
+        const laneWidth=(cfg.rampWidth*2-.6)/laneCount
+        for(let b=0;b<laneCount;b++){
+          part.position.x=segment.x+(b-(laneCount-1)/2)*laneWidth
           part.position.y=segment.y+.13
-          part.scale.set(cfg.rampWidth*.34,.035,segment.span)
+          part.scale.set(laneWidth-.035,.035,segment.span)
           part.updateMatrix()
-          bands.setMatrixAt(n*5+b,part.matrix)
+          bands.setMatrixAt(n*laneCount+b,part.matrix)
           const wake=Math.exp(-Math.abs(d)*.07)
-          bands.setColorAt(n*5+b,color.setHex(bandColors[b]).multiplyScalar(1+wake*1.6))
+          bands.setColorAt(n*laneCount+b,color.setHex(segment.colors[b]).multiplyScalar(1+wake*1.6))
         }
         for(const [j,side] of [-1,1].entries()){
           part.position.x=segment.x+side*(cfg.rampWidth-.15)
@@ -122,7 +125,7 @@ export function makeSurf() {
       }
       panels.count=n
       rails.count=halos.count=n*2
-      bands.count=n*5
+      bands.count=n*laneCount
       bands.instanceColor!.needsUpdate=true
       panels.instanceMatrix.needsUpdate=rails.instanceMatrix.needsUpdate=halos.instanceMatrix.needsUpdate=bands.instanceMatrix.needsUpdate=true
       return

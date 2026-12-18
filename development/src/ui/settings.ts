@@ -37,6 +37,12 @@ export function settings(signal: AbortSignal, apply: (values: Preferences) => vo
     }, { signal })
   }
   const reduced = get<HTMLInputElement>('reduced')
+  const infinite = get<HTMLInputElement>('infinite')
+  infinite.checked = values.infinite
+  infinite.addEventListener('change', () => {
+    values.infinite = infinite.checked
+    change()
+  }, { signal })
   reduced.checked = values.reduced
   reduced.addEventListener('change', () => {
     values.reduced = reduced.checked

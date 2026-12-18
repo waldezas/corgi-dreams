@@ -18,6 +18,9 @@ export function makeRainbow(){
   geo.setAttribute('color',new Float32BufferAttribute(colors,4))
   geo.setIndex(indices)
   const mesh=new Mesh(geo,new MeshBasicMaterial({side:DoubleSide,vertexColors:true,transparent:true,depthWrite:false,depthTest:false}))
+  // Transparent terrain (order 1) and snow (order 2) must not paint over
+  // this depth-independent reward trail after it has already been drawn.
+  mesh.renderOrder=10
   mesh.frustumCulled=false
   return {mesh,update(s:Session){
     const p=s.view,t=p.time-s.rainbowAt

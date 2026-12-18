@@ -13,6 +13,7 @@ export type GameEvent =
   | { type: 'wind'; active: boolean; dx: number }
   | { type: 'pause'; paused: boolean }
   | { type: 'restart' }
+  | { type: 'complete' }
 
 export function sheepY(id: number, time: number, level=0) {
   const [at, x] = routes[level].sheep[id]
@@ -43,6 +44,8 @@ export class Session {
   count = 0
   points = 0
   paused = false
+  infinite = true
+  completed = false
 
   constructor(private readonly emit: (event: GameEvent) => void = () => {}) {}
 
@@ -53,6 +56,7 @@ export class Session {
   }
 
   restart() {
+    this.completed = false
     Object.assign(this.pose, origin())
     this.pose.y=elevation(0,0,this.level)
     this.rainbowAt=-100
@@ -69,11 +73,17 @@ export class Session {
   }
 
   frame(dt: number, input: Axes) {
-    if (this.paused) return
+    if (this.paused || this.completed) return
     this.remainder += Math.min(dt, flight.maxFrame)
     while (this.remainder + 1e-10 >= flight.step) {
       this.step(input)
       this.remainder -= flight.step
+      if (this.completed) {
+        this.remainder = 0
+        Object.assign(this.view, this.pose)
+        this.flock.sample(this.view, 1)
+        return
+      }
     }
     const a = this.remainder / flight.step
     const p = this.pose, b = this.previous, v = this.view
@@ -89,6 +99,8 @@ export class Session {
     const p = this.pose
     Object.assign(this.previous, p)
     const current = steer(p, input,this.level)
+    const finished = !this.infinite && p.distance < this.previous.distance
+    if (finished) p.distance = length
     this.cursor=(this.cursor+1)%this.trail.length
     this.trail[this.cursor].x=p.x
     this.trail[this.cursor].y=p.y
@@ -142,6 +154,10 @@ export class Session {
         this.missedAt[i] = p.time
         this.emit({ type: 'miss', id: i })
       }
+    }
+    if (finished) {
+      this.completed = true
+      this.emit({ type: 'complete' })
     }
   }
 }

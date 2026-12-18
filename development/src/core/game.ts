@@ -59,6 +59,7 @@ export class Game {
   }
 
   private atHome = true
+  private finishPending = false
   private musicLevel = 0
   private home = new Sanctuary()
   private island = new Island()
@@ -71,6 +72,19 @@ export class Game {
 
   constructor() {
     const { signal } = this.scope
+    const results = document.querySelector<HTMLDialogElement>('#results')!
+    const next = document.querySelector<HTMLSelectElement>('#results-next')!
+    zones.forEach(([name], i) => next.add(new Option(name, String(i))))
+    document.querySelector('#results-restart')!.addEventListener('click', () => {
+      results.close()
+      this.launch()
+    }, { signal })
+    document.querySelector('#results-menu')!.addEventListener('click', () => results.close(), { signal })
+    document.querySelector('#results-play')!.addEventListener('click', () => {
+      results.close()
+      this.theme(Number(next.value))
+      this.launch()
+    }, { signal })
     window.addEventListener('resize', this.resize, { signal })
     window.addEventListener('blur', () => { if (!this.atHome) this.session.pause(true) }, { signal })
     document.addEventListener('visibilitychange', () => {
@@ -101,6 +115,7 @@ export class Game {
     this.menu.show(true)
     this.decorate()
     settings(signal, options => {
+      this.session.infinite = options.infinite
       this.input.letters = presets[options.keys]
       this.input.axes.speed = options.speed / 100
       this.input.axes.sensitivity = options.sensitivity / 100
@@ -153,6 +168,7 @@ export class Game {
   }
 
   private launch() {
+    this.finishPending = false
     this.home.launch()
     this.atHome = false
     this.input.enabled = true
@@ -173,6 +189,7 @@ export class Game {
   }
 
   private event(e: GameEvent) {
+    if (e.type === 'complete') this.finishPending = true
     this.hud.event(e)
     this.audio.event(e)
     if(e.type==='pickup'){
@@ -192,6 +209,16 @@ export class Game {
   }
 
   private draw(dt: number, snap = false) {
+    if (this.finishPending) {
+      this.finishPending = false
+      const { count, points, level } = this.session
+      this.land()
+      this.menu.show(true)
+      document.querySelector('#results-level')!.textContent = zones[level][0]
+      document.querySelector('#results-summary')!.textContent = count + ' sheep collected · +' + points + ' Dream Points'
+      document.querySelector<HTMLSelectElement>('#results-next')!.value = String((level + 1) % zones.length)
+      document.querySelector<HTMLDialogElement>('#results')!.showModal()
+    }
     if (this.atHome) {
       if(this.island.update(dt))this.audio.chord([92])
       this.renderer.render(this.island.scene, this.island.camera)
@@ -217,7 +244,10 @@ export class Game {
 
   private tick = (now: number) => {
     this.frameId = requestAnimationFrame(this.tick)
-    if(!document.hidden && document.hasFocus()) this.pad.poll(this.controller)
+    if(!document.hidden && document.hasFocus()) {
+      this.pad.poll(this.controller)
+      this.hud.controller(this.pad.connected)
+    }
     this.input.stick(this.pad.x)
     if (!this.atHome && this.session.paused) return
     const dt = this.last ? Math.max(0, (now - this.last) / 1000) : 0

@@ -41,11 +41,13 @@ Open the local URL printed by Vite in a WebGL 2 browser. Choose **Fly now** on t
 | R | Restart and clear the count |
 | F3 | Toggle statistics in development |
 
-For Xbox controllers, press A to start from home and again to perform a trick. Steer with the left stick, use B for pause or resume and Menu (☰) to restart the flight. Click or tap the page once for audio if the browser blocks it. Use keyboard or touch for settings and decoration.
+For Xbox controllers, press A to start from home and again to perform a trick. When the browser detects a standard controller, the steering and Trick hints switch to Xbox-style left-stick and A mappings. Disconnecting restores keyboard or touch hints. Press a controller button if the browser has not detected it yet. Steer with the left stick, use B for pause or resume and Menu (☰) to restart the flight. Click or tap the page once for audio if the browser blocks it. Use keyboard or touch for settings and decoration.
 
 Choose Cotton Candy Sky, Sea of Pines, Winter Wonderland or Neon Night Ride. Each course loops in its own environment until you return home. Tricks shuffle through all 13 acts. Inputs during an act are ignored. Release steering to coast. The course raises and lowers the corgi automatically. Steer between the high and low cloud paths. Blue ribbons push sideways and roughly double cruising speed in their center. Golden rings add a temporary boost. Watch for a [paw wave](development/docs/screenshots/wave.png), winks, yawns, head shakes, hops, rolls and [forward flips](development/docs/screenshots/flip.png) between sheep. The scarf and ears respond to wind. Leaving the window pauses the flight.
 
 In Settings, select A/D, J/L or Z/X alongside arrows. Adjust flying speed, steering sensitivity, master, music, ambience and effect volumes, rendering quality or fullscreen where supported. Reduced motion skips the tricks, camera zooms and button animations. Preferences are stored locally.
+
+**Infinite Levels** is checked by default, so each level keeps looping. Uncheck it to finish after one lap. The results show the sheep collected and Dream Points earned during that run, with options to restart the level, go to the menu or select another level to try. Completed runs save their rewards automatically.
 
 Your first click, tap or key enables the selected level’s music. Cotton Candy Sky uses [Cotton Candy Skies](development/public/assets/cotton-candy-skies.mp3). Choosing another level switches music immediately. Music softens at home and during pause. Adjust Music volume in Settings. The rescue sound toggle in Settings controls chimes independently. Restart clears the flock and Dream Points. Use the house or **Bring flock home** in the pause menu to finish a trip and save your sheep and points locally. Choose **Decorate** to spend points. Restart and closing the tab discard only the current unfinished trip.
 

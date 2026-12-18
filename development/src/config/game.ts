@@ -51,6 +51,11 @@ export const surfing = {
   rampWidth: 4.4, rampClearance: 2.55, rampRange: 135,
 }
 
+export const neonPlatforms = {
+  lanes: 3,
+  colors: [0xff285e, 0xff8844, 0x21dfff, 0xce55ff, 0x5755ff, 0xffdf35],
+}
+
 export const keys = {
   left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'],
   pause: ['Escape', 'KeyP'], reset: ['KeyR'], stats: ['F3'],

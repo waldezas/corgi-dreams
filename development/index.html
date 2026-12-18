@@ -66,12 +66,12 @@
       <button class="glass" id="pause" aria-label="Pause flight" title="Pause (Esc)">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><rect x="4" y="2" width="6" height="20" rx="3"/><rect x="14" y="2" width="6" height="20" rx="3"/></svg>
       </button>
-      <button class="glass" id="trick" aria-label="Random trick (M or Xbox A)" title="Random trick · M or Xbox A">✦ Trick</button>
+      <button class="glass" id="trick" aria-label="Random trick (M)" title="Random trick · M"><span id="trick-badge" aria-hidden="true">✦</span> Trick</button>
       <div class="keys">
-        <kbd>M</kbd> Trick <span class="divider"></span>
-        <span class="arrows"><kbd>←</kbd><kbd>→</kbd></span> Steer
-        <span class="divider"></span><kbd>R</kbd> Restart
-        <span class="divider"></span><kbd>Esc</kbd> Pause
+        <kbd id="trick-key">M</kbd> Trick <span class="divider"></span>
+        <span class="arrows" id="steer-key"><kbd>←</kbd><kbd>→</kbd></span> <span id="steer-label">Steer</span>
+        <span class="keyboard-extra"><span class="divider"></span><kbd>R</kbd> Restart
+        <span class="divider"></span><kbd>Esc</kbd> Pause</span>
       </div>
       <div class="touch">
         <button data-steer="-1" aria-label="Steer left"><svg viewBox="0 0 32 32"><path d="M25 16H7m8-9-9 9 9 9"/></svg></button>
@@ -116,6 +116,8 @@
     <dialog id="settings" aria-labelledby="settings-title">
       <div class="settings-content">
       <h2 id="settings-title">Settings</h2>
+      <label>Infinite Levels<input type="checkbox" id="infinite" aria-describedby="infinite-help"></label>
+      <p id="infinite-help">Keep flying in a loop. Turn off to finish after one lap.</p>
       <label>Flying speed<input type="range" id="speed"><span id="speed-value"></span></label>
       <label>Steering<input type="range" id="sensitivity"><span id="sensitivity-value"></span></label>
       <label>Master volume<input type="range" id="master"><span id="master-value"></span></label>
@@ -133,6 +135,16 @@
       <p id="settings-status" role="status"></p>
       <form method="dialog"><button type="button" id="fullscreen">Fullscreen</button><button class="primary">Done</button></form>
       </div>
+    </dialog>
+    <dialog id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Level complete!</h2>
+      <p id="results-level"></p>
+      <p id="results-summary" role="status"></p>
+      <button id="results-restart">Restart level</button>
+      <button id="results-menu">Go to menu</button>
+      <label for="results-next">Select other level</label>
+      <select id="results-next"></select>
+      <button id="results-play">Try selected level</button>
     </dialog>
   </main>
   <script type="module" src="/src/main.ts"></script>

@@ -37,11 +37,13 @@ Sleep stages are Wide Awake, Getting Sleepy, Sweet Dreams, Deep Sleep and Legend
 | Winter Wonderland | Snowbanks and winding river climbs | Snow Pillow |
 | Neon Night Ride | Glowing grid and skyline with a neon jacket | On Synthwave by Janevo, looped edit |
 
-The main menu offers quick flight and an adventure map with the best flight record. The island hosts sanctuary, completion and decoration views. Pause, settings and credits use keyboard-accessible dialogs. Settings support 75–120% forward speed, 70–135% steering, letter presets, graphics, fullscreen, reduced motion and independent master, music effects and ambience sliders.
+The main menu offers quick flight and an adventure map with the best flight record. The island hosts sanctuary, completion and decoration views. Pause, settings and credits use keyboard-accessible dialogs. Settings support 75–200% forward speed, 70–135% steering, letter presets, graphics, fullscreen, reduced motion and independent master, music effects and ambience sliders.
 
 ## Continuous sky and performances
 
 Select one of four independent levels from home. A lap repeats the same level with the flock and score intact. The house remains the voluntary finish. Changing level at home switches immediately to the dedicated music track.
+
+Neon platforms have three continuous colored lanes. Each platform gets a distinct ordered trio from pink, orange, cyan, purple, blue and yellow; a trio never repeats a color. The course uses all six colors. Orders are randomized when the world is created and stay fixed across frames, restarts and loops until the game is reloaded. Platform colors do not affect gameplay.
 
 The Trick button, M and gamepad A share a four-second lockout on the flight clock. Pause freezes the show. Restart cancels it. A shuffled bag contains a wave, cowboy guitar, Santa delivery, wand magic, crown juggling and a pancake flip, surfing, rocket rover, bubble bounce, cloud nap, puppy pounce, sausage snack and drum solo. The pose changes are cosmetic. Rescues still count while performing.
 
@@ -50,3 +52,7 @@ Each course has ten proximity landmarks. Steer alongside the candy pinwheels, me
 ## Seasonal course update
 
 The sea has floating boats, forest shores and glints. Winter freezes the channel, caps trees and brings falling snow. A random interval of 3 to 5 rescues earns six seconds of rainbow. Misses leave progress intact. Gold, lavender and teal wool identify the Golden, Sleepy and Adventurous sheep. The map tracks all three across deliveries. A return trip triggers a short bedtime dream even with zero rescues.
+
+## Finite flights
+
+Infinite Levels defaults to enabled and preserves the repeating flight. Disabling it ends the run at the next course boundary. Completion saves the run’s sheep, points and rare sheep once, then shows the island with a results dialog. Restart begins a fresh run in the same level; Go to menu returns to the main menu; selecting another level launches a fresh run there. The setting persists locally and can be changed while paused. Existing saves default to infinite flights.

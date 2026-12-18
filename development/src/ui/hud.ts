@@ -14,8 +14,28 @@ export class Hud {
   private track = element('.track')
   private breeze = element('#breeze')
   private boost = element('#boost')
+  private usingController = false
   reduced = false
   readonly stats = element('#stats')
+
+  controller(connected: boolean) {
+    if (connected === this.usingController) return
+    this.usingController = connected
+    document.body.classList.toggle('xbox-controls', connected)
+    const trick = element('#trick')
+    trick.setAttribute('aria-label', connected ? 'Random trick (Xbox A)' : 'Random trick (M)')
+    trick.title = connected ? 'Random trick · Xbox A' : 'Random trick · M'
+    element('#trick-badge').textContent = connected ? 'A' : '✦'
+    element('#trick-key').textContent = connected ? 'A' : 'M'
+    const steer = element('#steer-key')
+    steer.replaceChildren()
+    for (const text of connected ? ['LS ↔'] : ['←', '→']) {
+      const key = document.createElement('kbd')
+      key.textContent = text
+      steer.append(key)
+    }
+    element('#steer-label').textContent = connected ? 'Left stick · Steer' : 'Steer'
+  }
 
   constructor(signal: AbortSignal, toggle: () => void, restart: () => void, toggleSound: () => boolean) {
     const sound = element('#sound')

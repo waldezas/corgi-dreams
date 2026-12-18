@@ -6,7 +6,7 @@ export const presets = {
 }
 export const defaults = {
   speed: 100, sensitivity: 100, master: 100, music: 100, ambience: 36, effects: 100,
-  reduced: false, quality: 'auto', keys: 'ad' as keyof typeof presets,
+  infinite: true, reduced: false, quality: 'auto', keys: 'ad' as keyof typeof presets,
 }
 export const pixelRatio = { low: 0.8, high: 1.8 }
 export type Preferences = typeof defaults
@@ -23,6 +23,7 @@ export function restore(raw: string | null, reduced: boolean) {
   }
   if (!('ambience' in data) && data.music===48) values.music=82
   if (typeof data.reduced === 'boolean') values.reduced = data.reduced
+  if (typeof data.infinite === 'boolean') values.infinite = data.infinite
   if (['low', 'high', 'auto'].includes(data.quality)) values.quality = data.quality
   if (typeof data.keys === 'string' && Object.hasOwn(presets, data.keys)) values.keys = data.keys
   return values

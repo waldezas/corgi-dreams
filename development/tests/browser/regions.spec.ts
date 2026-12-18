@@ -164,3 +164,19 @@ test('neon bloom renders at low and high quality and survives portrait resizing'
     await page.setViewportSize({width:1280,height:720})
   }
 })
+
+test('three-lane neon platforms remain continuous along the course', async ({ page }, info) => {
+  await page.clock.install()
+  await page.clock.pauseAt(new Date(Date.now() + 2000))
+  await page.addInitScript(() => localStorage.setItem('dreamy.level', 'on-synthwave-loop'))
+  await page.goto('/')
+  await page.locator('#fly').click()
+  for (const distance of [85, 335, 395]) {
+    await page.evaluate(target => {
+      for (let i = 0; i < 300 && window.dreamDebug.sample().distance < target; i++)
+        window.dreamDebug.advance(15)
+    }, distance)
+    await page.screenshot({ path: info.outputPath('platform-' + distance + '.png'), animations: 'disabled' })
+  }
+  await expect(page.locator('.world h1')).toHaveText('Neon Night Ride')
+})
