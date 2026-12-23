@@ -110,7 +110,7 @@ select { padding: .45em; background: white; border: 2px solid #d6bef1; font: inh
 #levels button {
   max-width:24vw; min-height:42px; padding:.35em 1.15em; line-height:1.12;
   border-radius:2em; background:#fffaf6ed; border:2px solid white;
-  font-size:clamp(11px,1.05vw,17px); box-shadow:0 3px 0 #8767ab75;
+  font-size:clamp(13.2px,1.26vw,20.4px); box-shadow:0 3px 0 #8767ab75;
 }
 #levels button[aria-pressed=true] {
   background:#6745a3; color:white; box-shadow:0 3px 0 #4c337b;
@@ -128,7 +128,8 @@ select { padding: .45em; background: white; border: 2px solid #d6bef1; font: inh
   color: #60431e; font-weight: 1000; letter-spacing: .015em;
   background: linear-gradient(112deg, #c58a27, #f3cf65 28%, #ffe994 50%, #e5b842 73%, #c58a27);
   background-size: 220% 100%; box-shadow: 0 3px 13px #c28b2580, 0 0 0 1px #fff3c780 inset;
-  font-size: clamp(11px, 1.05vw, 17px); animation: support-glow 3s ease-in-out infinite, support-shimmer 5s linear infinite;
+  font-size: clamp(13.2px, 1.26vw, 20.4px); line-height: 1.12;
+  animation: support-glow 3s ease-in-out infinite, support-shimmer 5s linear infinite;
 }
 .support-button:hover { filter: brightness(1.06) }
 @keyframes support-glow {
@@ -182,6 +183,13 @@ select { padding: .45em; background: white; border: 2px solid #d6bef1; font: inh
 @media (prefers-reduced-motion: reduce) { .support-button { animation: none } }
 .reduced .support-button { animation: none }
 @media (max-width: 580px) {
-  .support-button { min-height: 42px; padding: .3em .65em; font-size: 11px }
+  .support-button {
+    top: max(var(--pad), env(safe-area-inset-top)); right: calc(max(var(--pad), env(safe-area-inset-right)) + 54px); bottom: auto;
+    min-height: 42px; padding: .3em .65em; font-size: clamp(13.2px, 1.26vw, 20.4px);
+  }
   .support-dialog { padding: 1.1rem 1.15rem 1.35rem }
+}
+@media (orientation: portrait) {
+  .support-button { top: max(var(--pad), env(safe-area-inset-top)); right: auto; bottom: auto; left: 50%; translate: -50% 0 }
+  #home header { margin-top: max(14dvh, 68px) }
 }
