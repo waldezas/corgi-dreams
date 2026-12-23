@@ -2,7 +2,7 @@
 
 All game art in this prototype is original procedural geometry, shader code, procedural effects and vector interface artwork in source. No downloaded character models, music or sound effects are required.
 
-**Cotton Candy Skies** is an original 32-bar stereo loop made for this game. The score and sound synthesis are in `tools/compose.mjs`. No external recordings, samples or MIDI files were used. The runtime file is `public/assets/cotton-candy-skies.mp3` (48 kHz, 160 kbps). Regenerate with `node tools/compose.mjs` and FFmpeg with libmp3lame on PATH. The game and build use the included MP3.
+**Cotton Candy Skies** is an original 32-bar stereo loop made for this game. The score and sound synthesis are in `tools/compose.mjs`. No external recordings, samples or MIDI files were used. The runtime file is `public/assets/cotton-candy-skies.mp3` (48 kHz, LAME VBR V0). Regenerate with `node tools/compose.mjs` and FFmpeg with libmp3lame on PATH. VBR V0 replaced the earlier 160 kbps CBR encode, which added audible crackle and distortion to the synthesized tracks; the VBR files are smaller and measure 53–58 dB SNR against the lossless synthesis instead of about 25 dB. The game and build use the included MP3.
 
 The corgi shares a procedural expression rig across home and flight. Its tapered blaze, cheek fur, eyes, freckles, star pins and fluttering ribbon meshes are all original.
 
@@ -33,4 +33,4 @@ The shortcut icon was generated specifically for Corgi Dreams with the OpenAI im
 
 The README landscape poster `docs/corgi-dreams-poster.jpg` is a 1280×720 JPEG composite: a UI-free capture of the Cotton Candy Sky hug moment with the product title, tagline, README cloud Play Now button, browser/phone/Xbox notes and site URL overlaid in Nunito. The README button `docs/play-now-cloud.svg` embeds the icon and the Latin Nunito subset under their existing licenses.
 
-The supplied synthwave loop was measured at -7.35 LUFS before balancing. A constant -11.85 dB trim brings its encoded loudness to approximately -19.46 LUFS, close to the other tracks (-17.01 to -20.86 LUFS). The game then applies the requested 0.85 gain.
+The supplied synthwave loop was measured at -7.35 LUFS before balancing. A constant -11.85 dB trim brings its encoded loudness to approximately -19.46 LUFS, close to the other tracks (-16.5 to -20.4 LUFS). The game then applies the requested 0.85 gain.

@@ -91,6 +91,6 @@ for (const [delay, gain] of [[0.051,0.12],[0.087,0.093],[0.143,0.069],[0.375,0.1
 for (let i = 0; i < stereo.length; i++) stereo[i] = Math.tanh(stereo[i] * 1.68)
 const out = fileURLToPath(new URL('../public/assets/'+(id || 'cotton-candy-skies')+'.mp3', import.meta.url))
 const result = spawnSync('ffmpeg', ['-v','error','-y','-f','f32le','-ar',String(rate),'-ac','2','-i','pipe:0',
-  '-c:a','libmp3lame','-b:a','160k','-metadata','title='+(id || 'Cotton Candy Skies'),out],
+  '-c:a','libmp3lame','-q:a','0','-metadata','title='+(id || 'Cotton Candy Skies'),out],
   { windowsHide: true, input: Buffer.from(stereo.buffer), stdio: ['pipe','inherit','inherit'] })
 if (result.status !== 0) throw result.error ?? new Error('Encoding failed')

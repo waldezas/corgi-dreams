@@ -22,5 +22,5 @@ for(let i=0;i<frames;i++){
  audio[2*i]=v;audio[2*i+1]=v
 }
 const out=fileURLToPath(new URL('../public/assets/neon-night-ride.mp3',import.meta.url))
-const result=spawnSync('ffmpeg',['-v','error','-y','-f','f32le','-ar',String(rate),'-ac','2','-i','pipe:0','-c:a','libmp3lame','-b:a','160k',out],{input:Buffer.from(audio.buffer),windowsHide:true,stdio:['pipe','inherit','inherit']})
+const result=spawnSync('ffmpeg',['-v','error','-y','-f','f32le','-ar',String(rate),'-ac','2','-i','pipe:0','-c:a','libmp3lame','-q:a','0',out],{input:Buffer.from(audio.buffer),windowsHide:true,stdio:['pipe','inherit','inherit']})
 if(result.status!==0)throw result.error??Error('Encoding failed')
