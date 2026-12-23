@@ -1,5 +1,7 @@
 # Corgi Dreams
 
+[![Play Now — Corgi Dreams](development/docs/play-now-cloud.svg)](https://waldezas.github.io/corgi-dreams/)
+
 Guide a little corgi through Cotton Candy Sky on a flight toward a good night's sleep. Rescue sheep to build a following flock. Each rescue earns 10 Dream Points for this flight. There's no timer or penalty for missing a sheep.
 
 ![A sheep hugs the corgi on the cloud course](development/docs/screenshots/hug.png)
