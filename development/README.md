@@ -31,6 +31,8 @@ npm run dev
 
 Open the local URL printed by Vite in a WebGL 2 browser. Choose **Fly now** on the island or use the map to see the available adventure and best flight. The gear opens settings. Use **Sanctuary** to decorate.
 
+The **Support Me** button opens a small in-game support card. Its Revolut payment link is configured in `src/config/support.ts`.
+
 ![Corgi Dreams main menu](docs/screenshots/menu.png)
 
 | Key | Action |

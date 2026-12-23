@@ -1,4 +1,5 @@
 import { items, decor } from '../config/home'
+import { revolutSupportUrl } from '../config/support'
 import type { Sanctuary } from '../core/sanctuary'
 
 export function get<T extends HTMLElement = HTMLElement>(id: string) {
@@ -30,6 +31,17 @@ export class HomeMenu {
     const adventures = get<HTMLDialogElement>('adventures')
     get('map').addEventListener('click', () => adventures.showModal(), { signal })
     get('info').addEventListener('click', () => get<HTMLDialogElement>('credits').showModal(), { signal })
+    get('support').addEventListener('click', () => get<HTMLDialogElement>('support-dialog').showModal(), { signal })
+    const supportLink = get<HTMLAnchorElement>('support-link')
+    try {
+      const url = new URL(revolutSupportUrl)
+      if (url.protocol === 'https:') {
+        supportLink.href = url.href
+        supportLink.hidden = false
+      }
+    } catch {
+      // Keep the friendly placeholder visible until a valid HTTPS link is configured.
+    }
     get('cotton').addEventListener('click', () => { adventures.close(); fly() }, { signal })
     get('visit').addEventListener('click', () => this.room(true), { signal })
     get('menu').addEventListener('click', () => this.room(false), { signal })

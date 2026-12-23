@@ -26,6 +26,7 @@
         </svg>
       </button>
       <button id="info" class="corner glass" aria-label="Credits">i</button>
+      <button id="support" class="support-button" aria-haspopup="dialog" aria-controls="support-dialog">✦ Support Me</button>
       <button id="menu" class="corner glass" aria-label="Main menu" hidden>←</button>
       <div id="levels" role="group" aria-label="Choose level"></div>
       <button class="glass" id="theme" title="Next level"></button>
@@ -112,6 +113,16 @@
       <p>Music · Cotton Candy Skies, Tidal Lullaby, Snow Pillow and On Synthwave by Janevo</p>
       <p>Nunito by the Nunito Project Authors<br><a href="./assets/Nunito-LICENSE.txt" target="_blank" rel="noopener">SIL Open Font License</a></p>
       <form method="dialog"><button>Back</button></form>
+    </dialog>
+    <dialog id="support-dialog" class="support-dialog" aria-labelledby="support-title">
+      <img class="support-corgi" src="./assets/corgi-support-face.png" alt="A corgi looking happily at you">
+      <h2 id="support-title">Support Corgi Dreams</h2>
+      <p>Enjoying these little dream adventures? Your support helps this corgi keep flying.</p>
+      <a id="support-link" class="support-action" hidden target="_blank" rel="noopener noreferrer">
+        <span class="support-action-label">Choose an amount <span aria-hidden="true">↗</span></span>
+        <span class="support-hearts" aria-hidden="true"><span class="support-heart">♥</span><span class="support-heart">♥</span><span class="support-heart">♥</span><span class="support-heart">♥</span><span class="support-heart">♥</span><span class="support-heart">♥</span></span>
+      </a>
+      <form method="dialog"><button autofocus>Back to the game</button></form>
     </dialog>
     <dialog id="settings" aria-labelledby="settings-title">
       <div class="settings-content">
