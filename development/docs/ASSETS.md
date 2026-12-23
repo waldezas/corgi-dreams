@@ -31,4 +31,6 @@ Neon Night Ride uses the user-provided “On Synthwave” by Janevo from an Audi
 
 The shortcut icon was generated specifically for Corgi Dreams with the OpenAI image generation tool and resized to 256×256. public/assets/corgi-dreams.png and corgi-dreams.ico are copied into game/assets by the build.
 
+The README landscape poster `docs/corgi-dreams-poster.jpg` is a 1280×720 JPEG composite: a UI-free capture of the Cotton Candy Sky hug moment with the product title, tagline, README cloud Play Now button, browser/phone/Xbox notes and site URL overlaid in Nunito. The README button `docs/play-now-cloud.svg` embeds the icon and the Latin Nunito subset under their existing licenses.
+
 The supplied synthwave loop was measured at -7.35 LUFS before balancing. A constant -11.85 dB trim brings its encoded loudness to approximately -19.46 LUFS, close to the other tracks (-17.01 to -20.86 LUFS). The game then applies the requested 0.85 gain.
