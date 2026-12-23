@@ -65,7 +65,7 @@ Run `npm run typecheck`, `npm test`, `npm run build` and `npm run test:e2e`. See
 
 ### GitHub Pages
 
-Upload this project, including `.github/workflows/deploy-pages.yml`, to a GitHub repository. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. The workflow builds and publishes the game when changes are pushed to `master`; it can also be started manually from the Actions tab. If your default branch has a different name, change the branch in the workflow. The game will normally be available at `https://<username>.github.io/<repository>/` after the workflow succeeds.
+Upload this project, including `.github/workflows/deploy-pages.yml`, to a GitHub repository. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. The workflow builds and publishes the game when changes are pushed to `main`; it can also be started manually from the Actions tab. If your default branch has a different name, change the branch in the workflow. The game will normally be available at `https://<username>.github.io/<repository>/` after the workflow succeeds.
 
 The workflow builds from the tracked source; `game/` is excluded from Git. Run the verification steps above before pushing changes. Progress and settings are stored in each player's browser.
 
